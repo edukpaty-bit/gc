@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<!-- saved from url=(0058)file:///C:/Users/Eduardo/Downloads/crm-corretor-saude.html -->
+<html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VitaCRM — Corretores de Planos de Saúde</title>
+<link href="./VitaCRM — Corretores de Planos de Saúde_files/css2" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   DESIGN SYSTEM — VitaCRM
+   Aesthetic: Luxury Editorial · Warm Cream + Forest Green + Terracotta
+═══════════════════════════════════════ */
+:root {
+  --cream:    #faf7f2;
+  --cream2:   #f2ede4;
+  --cream3:   #e8e0d4;
+  --forest:   #1e4d35;
+  --forest2:  #2a6b49;
+  --forest3:  #3d8c62;
+  --forest-l: #eaf3ed;
+  --terra:    #b5451b;
+  --terra-l:  #fdf0eb;
+  --gold:     #9a6b0a;
+  --gold-l:   #fdf6e3;
+  --navy:     #1a2e4a;
+  --navy-l:   #e8eef5;
+  --ink:      #1c1917;
+  --ink2:     #44403c;
+  --ink3:     #78716c;
+  --ink4:     #a8a29e;
+  --border:   rgba(28,25,23,0.09);
+  --border2:  rgba(28,25,23,0.05);
+  --shadow-s: 0 1px 4px rgba(28,25,23,0.07);
+  --shadow-m: 0 4px 16px rgba(28,25,23,0.09);
+  --shadow-l: 0 16px 48px rgba(28,25,23,0.12);
+  --r:        10px;
+  --r-lg:     16px;
+  --serif:    'Instrument Serif', Georgia, serif;
+  --sans:     'Geist', system-ui, sans-serif;
+  --mono:     'Geist Mono', monospace;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+html{font-size:14px;scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.55;overflow-x:hidden;}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--cream3);border-radius:10px;}
+
+/* ─── APP SHELL ─── */
+.shell{display:flex;height:100vh;overflow:hidden;}
+
+/* ─── SIDEBAR ─── */
+.sidebar{
+  width:230px;flex-shrink:0;
+  background:var(--forest);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  position:relative;
+}
+.sidebar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:200px;
+  background:linear-gradient(to top,rgba(0,0,0,0.15),transparent);
+  pointer-events:none;
+}
+.sb-top{padding:22px 18px 16px;}
+.sb-logo{
+  display:flex;align-items:center;gap:10px;
+  text-decoration:none;margin-bottom:22px;
+}
+.sb-logo-mark{
+  width:34px;height:34px;background:rgba(255,255,255,0.12);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:16px;color:#fff;font-style:italic;
+  border:1px solid rgba(255,255,255,0.15);
+}
+.sb-logo-text{font-family:var(--serif);font-size:17px;color:#fff;letter-spacing:0.01em;font-style:italic;}
+.sb-logo-sub{font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:0.12em;text-transform:uppercase;margin-top:1px;}
+
+.sb-section{padding:0 10px;margin-bottom:6px;}
+.sb-section-label{
+  font-family:var(--mono);font-size:9px;color:rgba(255,255,255,0.3);
+  letter-spacing:0.14em;text-transform:uppercase;padding:10px 8px 5px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:9px;
+  padding:8px 10px;border-radius:8px;cursor:pointer;
+  color:rgba(255,255,255,0.55);font-size:13px;
+  transition:all 0.15s;border:none;background:none;width:100%;text-align:left;
+  margin-bottom:1px;
+}
+.sb-item:hover{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.85);}
+.sb-item.on{background:rgba(255,255,255,0.13);color:#fff;font-weight:500;}
+.sb-item .ico{font-size:14px;width:16px;text-align:center;flex-shrink:0;opacity:0.75;}
+.sb-item.on .ico{opacity:1;}
+.sb-badge{
+  margin-left:auto;background:var(--terra);color:#fff;
+  font-family:var(--mono);font-size:9px;padding:2px 6px;
+  border-radius:20px;font-weight:500;
+}
+
+.sb-bottom{margin-top:auto;padding:14px 18px;border-top:1px solid rgba(255,255,255,0.07);z-index:1;}
+.sb-user{display:flex;align-items:center;gap:10px;}
+.sb-avatar{
+  width:32px;height:32px;background:rgba(255,255,255,0.15);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:13px;color:#fff;font-style:italic;
+  border:1px solid rgba(255,255,255,0.2);flex-shrink:0;
+}
+.sb-user-name{font-size:12px;color:rgba(255,255,255,0.8);font-weight:500;}
+.sb-user-role{font-size:10px;color:rgba(255,255,255,0.35);font-family:var(--mono);}
+
+/* ─── MAIN ─── */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+
+/* ─── TOPBAR ─── */
+.topbar{
+  background:var(--cream);border-bottom:1px solid var(--border);
+  padding:12px 24px;display:flex;align-items:center;gap:14px;
+  flex-shrink:0;z-index:50;
+}
+.topbar-title{font-family:var(--serif);font-size:19px;font-style:italic;flex:1;color:var(--ink);}
+.topbar-actions{display:flex;gap:8px;align-items:center;}
+
+/* ─── BUTTONS ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:7px 14px;border-radius:8px;font-size:12.5px;font-weight:500;
+  cursor:pointer;border:none;transition:all 0.15s;font-family:var(--sans);
+  letter-spacing:0.01em;white-space:nowrap;
+}
+.btn-primary{background:var(--forest);color:#fff;}
+.btn-primary:hover{background:var(--forest2);}
+.btn-ghost{background:none;border:1px solid var(--border);color:var(--ink2);}
+.btn-ghost:hover{background:var(--cream2);}
+.btn-terra{background:var(--terra);color:#fff;}
+.btn-terra:hover{opacity:0.9;}
+.btn-sm{padding:5px 11px;font-size:11.5px;}
+.btn:disabled{opacity:0.45;cursor:not-allowed;}
+
+/* ─── CONTENT AREA ─── */
+.content{flex:1;overflow-y:auto;padding:24px;}
+
+/* ─── VIEW MANAGEMENT ─── */
+.view{display:none;}
+.view.on{display:block;}
+
+/* ─── METRIC CARDS ─── */
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.metric{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:var(--r-lg);padding:18px 20px;
+  position:relative;overflow:hidden;
+}
+.metric::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  border-radius:var(--r-lg) var(--r-lg) 0 0;
+}
+.metric.g::before{background:var(--forest2);}
+.metric.t::before{background:var(--terra);}
+.metric.b::before{background:var(--navy);}
+.metric.o::before{background:var(--gold);}
+.metric-label{font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:0.09em;text-transform:uppercase;margin-bottom:8px;}
+.metric-value{font-family:var(--serif);font-size:32px;line-height:1;margin-bottom:3px;color:var(--ink);}
+.metric-sub{font-size:11px;color:var(--ink4);}
+.metric-sub strong{color:var(--forest2);}
+
+/* ─── GRID CARDS ─── */
+.card{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.card-head{
+  padding:14px 18px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.card-title{font-family:var(--serif);font-size:15px;font-style:italic;}
+.card-body{padding:18px;}
+
+/* ─── TABLE ─── */
+.tbl-wrap{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+table{width:100%;border-collapse:collapse;}
+thead th{
+  background:var(--cream2);
+  font-family:var(--mono);font-size:9.5px;color:var(--ink3);
+  letter-spacing:0.09em;text-transform:uppercase;
+  padding:9px 14px;text-align:left;border-bottom:1px solid var(--border);
+}
+tbody td{padding:10px 14px;border-bottom:1px solid var(--border2);font-size:13px;vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr{transition:background 0.1s;cursor:pointer;}
+tbody tr:hover td{background:var(--cream2);}
+
+/* ─── BADGES & PILLS ─── */
+.pill{
+  display:inline-flex;align-items:center;gap:4px;
+  font-family:var(--mono);font-size:10px;padding:2px 8px;
+  border-radius:20px;border:1px solid;white-space:nowrap;
+}
+.pill-g{background:var(--forest-l);color:var(--forest);border-color:rgba(30,77,53,0.2);}
+.pill-t{background:var(--terra-l);color:var(--terra);border-color:rgba(181,69,27,0.2);}
+.pill-b{background:var(--navy-l);color:var(--navy);border-color:rgba(26,46,74,0.2);}
+.pill-o{background:var(--gold-l);color:var(--gold);border-color:rgba(154,107,10,0.2);}
+.pill-n{background:var(--cream2);color:var(--ink3);border-color:var(--border);}
+
+.src-badge{display:inline-block;font-family:var(--mono);font-size:9px;padding:2px 7px;border-radius:4px;}
+.src-instagram{background:#fce4f5;color:#9c1b6f;}
+.src-facebook{background:#e4ebfc;color:#1a3a9c;}
+.src-linkedin{background:#e4f0fc;color:#0d4b8c;}
+.src-whatsapp{background:#e4f7ec;color:#1a5c2e;}
+.src-google{background:#fff3e0;color:#c45000;}
+.src-indicacao{background:var(--cream2);color:var(--ink3);}
+
+/* ─── KANBAN ─── */
+.kanban{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;align-items:start;}
+.kb-col{background:var(--cream2);border-radius:var(--r);overflow:hidden;}
+.kb-head{
+  padding:10px 12px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.kb-label{font-size:11.5px;font-weight:500;display:flex;align-items:center;gap:6px;}
+.kb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.kb-count{font-family:var(--mono);font-size:9px;color:var(--ink3);background:var(--border2);padding:2px 6px;border-radius:10px;}
+.kb-cards{padding:8px;display:flex;flex-direction:column;gap:7px;min-height:60px;}
+.kb-empty{text-align:center;color:var(--ink4);font-size:11px;padding:14px 8px;}
+
+/* ─── LEAD CARD ─── */
+.lc{
+  background:var(--cream);border:1px solid var(--border);
+  border-radius:8px;padding:11px 12px;cursor:pointer;
+  transition:all 0.15s;
+}
+.lc:hover{border-color:rgba(30,77,53,0.3);box-shadow:var(--shadow-s);transform:translateY(-1px);}
+.lc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:6px;margin-bottom:6px;}
+.lc-name{font-size:12.5px;font-weight:500;line-height:1.3;}
+.lc-meta{font-size:11px;color:var(--ink3);margin-bottom:7px;}
+.lc-bar{height:2.5px;background:var(--cream3);border-radius:2px;overflow:hidden;margin-bottom:6px;}
+.lc-fill{height:100%;border-radius:2px;}
+.fill-g{background:var(--forest2);}
+.fill-o{background:var(--gold);}
+.fill-t{background:var(--terra);}
+.lc-foot{display:flex;justify-content:space-between;align-items:center;}
+.sc-badge{font-family:var(--mono);font-size:9.5px;padding:2px 6px;border-radius:4px;}
+.sc-h{background:var(--forest-l);color:var(--forest);}
+.sc-m{background:var(--gold-l);color:var(--gold);}
+.sc-l{background:var(--terra-l);color:var(--terra);}
+.lc-time{font-family:var(--mono);font-size:9px;color:var(--ink4);}
+
+/* ─── FORM ─── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;}
+.field{margin-bottom:13px;}
+.field>label{display:block;font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:0.07em;text-transform:uppercase;margin-bottom:5px;}
+.field input,.field select,.field textarea{
+  width:100%;background:var(--cream);border:1px solid var(--border);
+  border-radius:8px;padding:8px 11px;
+  font-family:var(--sans);font-size:13px;color:var(--ink);
+  outline:none;transition:border-color 0.15s;appearance:none;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--forest2);
+  box-shadow:0 0 0 3px rgba(30,77,53,0.08);
+}
+.field textarea{min-height:80px;resize:vertical;}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+
+/* ─── AI PANEL ─── */
+.ai-panel{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.ai-head{
+  background:var(--ink);color:#fff;
+  padding:13px 18px;display:flex;align-items:center;gap:10px;
+}
+.ai-head .lbl{font-family:var(--mono);font-size:9px;letter-spacing:0.12em;color:rgba(255,255,255,0.4);text-transform:uppercase;}
+.ai-head .ttl{font-family:var(--serif);font-size:15px;font-style:italic;}
+.ai-dot{width:7px;height:7px;background:#4ade80;border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+.ai-body{padding:18px;}
+.ai-empty{padding:40px 18px;text-align:center;color:var(--ink4);}
+.ai-empty .ico{font-size:28px;margin-bottom:10px;}
+.ai-empty p{font-size:12px;line-height:1.6;}
+
+.ai-score-row{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid var(--border);margin-bottom:16px;}
+.ai-num{font-family:var(--serif);font-size:48px;line-height:1;}
+.ai-num.c-g{color:var(--forest2);}
+.ai-num.c-o{color:var(--gold);}
+.ai-num.c-t{color:var(--terra);}
+.ai-score-detail{}
+.ai-score-lbl{font-size:11px;color:var(--ink3);margin-bottom:3px;}
+.ai-score-pri{font-size:13px;font-weight:600;}
+.ai-sec{margin-bottom:14px;}
+.ai-sec-lbl{font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:7px;}
+.ai-sec-txt{font-size:12.5px;color:var(--ink2);line-height:1.6;}
+.ai-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.ai-tag{font-size:11px;padding:3px 9px;border-radius:20px;border:1px solid var(--border);background:var(--cream2);color:var(--ink2);}
+.ai-tag.g{background:var(--forest-l);color:var(--forest);border-color:rgba(30,77,53,0.2);}
+.ai-tag.t{background:var(--terra-l);color:var(--terra);border-color:rgba(181,69,27,0.2);}
+.ai-next{background:var(--forest-l);border:1px solid rgba(30,77,53,0.2);border-radius:8px;padding:11px 13px;font-size:12.5px;color:var(--forest);line-height:1.55;}
+
+/* ─── MAP PANEL ─── */
+.map-panel{background:var(--cream);border:1px solid var(--border);border-radius:var(--r-lg);overflow:hidden;}
+.map-head{padding:13px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.map-frame{width:100%;height:340px;border:none;background:var(--cream2);}
+.map-results{padding:12px;}
+.map-item{
+  display:flex;gap:11px;align-items:flex-start;
+  padding:10px 12px;border-radius:8px;border:1px solid var(--border);
+  background:var(--cream);margin-bottom:8px;
+  transition:all 0.15s;cursor:default;
+}
+.map-item:hover{border-color:rgba(30,77,53,0.3);background:var(--forest-l);}
+.map-rank{
+  width:24px;height:24px;background:var(--forest);color:#fff;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-family:var(--mono);font-size:10px;font-weight:500;flex-shrink:0;
+}
+.map-info{}
+.map-name{font-size:13px;font-weight:500;margin-bottom:3px;}
+.map-meta{font-size:11px;color:var(--ink3);}
+.map-rating{color:var(--gold);font-size:11px;font-family:var(--mono);}
+.map-loading{padding:40px;text-align:center;color:var(--ink3);font-size:12px;}
+
+/* ─── SPINNER ─── */
+.spin-wrap{padding:40px;text-align:center;}
+.spinner{width:32px;height:32px;border:2px solid var(--border);border-top-color:var(--forest2);border-radius:50%;animation:spin 0.7s linear infinite;margin:0 auto 12px;}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-lbl{font-family:var(--mono);font-size:11px;color:var(--ink3);}
+
+/* ─── MODAL ─── */
+.overlay{position:fixed;inset:0;background:rgba(28,25,23,0.45);z-index:500;display:none;align-items:center;justify-content:center;backdrop-filter:blur(6px);}
+.overlay.on{display:flex;}
+.modal{background:var(--cream);border-radius:var(--r-lg);width:92%;max-width:620px;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-l);animation:mIn 0.2s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(0.96) translateY(8px)}to{opacity:1;transform:none}}
+.m-head{padding:18px 22px 14px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;}
+.m-title{font-family:var(--serif);font-size:19px;font-style:italic;}
+.m-sub{font-size:11px;color:var(--ink3);margin-top:2px;}
+.m-close{background:none;border:none;cursor:pointer;color:var(--ink3);font-size:18px;padding:2px;line-height:1;transition:color 0.15s;}
+.m-close:hover{color:var(--ink);}
+.m-body{padding:18px 22px;}
+.m-row{display:flex;gap:10px;margin-bottom:11px;align-items:flex-start;}
+.m-label{font-family:var(--mono);font-size:9.5px;color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;width:110px;flex-shrink:0;padding-top:1px;}
+.m-val{font-size:13px;color:var(--ink);flex:1;line-height:1.5;}
+.m-section{margin-top:18px;padding-top:18px;border-top:1px solid var(--border);}
+.m-section-title{font-family:var(--serif);font-size:14px;font-style:italic;margin-bottom:12px;}
+
+/* ─── NETWORK SEARCH ─── */
+.net-form{display:grid;grid-template-columns:1fr 1fr auto auto;gap:10px;align-items:end;margin-bottom:18px;}
+
+/* ─── TOASTS ─── */
+.toast{
+  position:fixed;bottom:22px;right:22px;
+  background:var(--ink);color:#fff;
+  padding:10px 16px;border-radius:9px;
+  font-size:12.5px;box-shadow:var(--shadow-l);
+  z-index:1000;display:none;animation:tIn 0.25s ease;
+}
+.toast.on{display:block;}
+@keyframes tIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ─── SECTION HEADER ─── */
+.sec-hdr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:16px;gap:12px;}
+.sec-hdr-left .sec-title{font-family:var(--serif);font-size:16px;font-style:italic;}
+.sec-hdr-left .sec-sub{font-size:11px;color:var(--ink3);margin-top:2px;}
+
+/* ─── FILTERS ─── */
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:16px;}
+.f-btn{
+  padding:5px 12px;border-radius:20px;font-size:11.5px;
+  border:1px solid var(--border);background:var(--cream);
+  color:var(--ink2);cursor:pointer;transition:all 0.15s;font-family:var(--sans);
+}
+.f-btn.on{background:var(--forest);color:#fff;border-color:var(--forest);}
+.f-btn:hover:not(.on){border-color:var(--forest);color:var(--forest);}
+.f-search{
+  padding:5px 12px;border-radius:20px;font-size:11.5px;
+  border:1px solid var(--border);background:var(--cream);
+  color:var(--ink);outline:none;font-family:var(--sans);
+  transition:border-color 0.15s;width:180px;
+}
+.f-search:focus{border-color:var(--forest2);}
+
+/* ─── STAGE SELECT ─── */
+.stage-sel{
+  font-family:var(--mono);font-size:10.5px;padding:4px 8px;
+  border-radius:6px;border:1px solid var(--border);
+  background:var(--cream2);color:var(--ink2);cursor:pointer;outline:none;
+  transition:all 0.15s;
+}
+.stage-sel:focus{border-color:var(--forest2);}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:960px){
+  .sidebar{display:none;}
+  .metrics{grid-template-columns:1fr 1fr;}
+  .kanban{grid-template-columns:1fr;}
+  .form-grid{grid-template-columns:1fr;}
+  .net-form{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+
+<!-- ═══ SIDEBAR ═══ -->
+<aside class="sidebar">
+  <div class="sb-top">
+    <div class="sb-logo">
+      <div class="sb-logo-mark">V</div>
+      <div>
+        <div class="sb-logo-text">VitaCRM</div>
+        <div class="sb-logo-sub">Corretores · Saúde</div>
+      </div>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Visão Geral</div>
+      <button class="sb-item on" onclick="nav(&#39;dashboard&#39;)"><span class="ico">◈</span>Dashboard</button>
+      <button class="sb-item" onclick="nav(&#39;pipeline&#39;)"><span class="ico">⊞</span>Pipeline<span class="sb-badge" id="badge">6</span></button>
+      <button class="sb-item" onclick="nav(&#39;leads&#39;)"><span class="ico">◎</span>Todos os Leads</button>
+    </div>
+
+    <div class="sb-section">
+      <div class="sb-section-label">Ferramentas</div>
+      <button class="sb-item" onclick="nav(&#39;capture&#39;)"><span class="ico">⊕</span>Capturar Lead</button>
+      <button class="sb-item" onclick="nav(&#39;qualify&#39;)"><span class="ico">✦</span>Qualificar com IA</button>
+      <button class="sb-item" onclick="nav(&#39;network&#39;)"><span class="ico">⊛</span>Rede Credenciada</button>
+      <button class="sb-item" onclick="nav(&#39;proposals&#39;)"><span class="ico">◧</span>Propostas</button>
+    </div>
+  </div>
+
+  <div class="sb-bottom">
+    <div class="sb-user">
+      <div class="sb-avatar">C</div>
+      <div>
+        <div class="sb-user-name">Corretor MK</div>
+        <div class="sb-user-role">VitaCRM Pro · SP</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══ MAIN ═══ -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title" id="top-title">Dashboard</div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" onclick="nav(&#39;capture&#39;)">＋ Novo Lead</button>
+      <button class="btn btn-primary btn-sm" onclick="nav(&#39;qualify&#39;)">✦ Qualificar IA</button>
+      <button class="btn btn-terra btn-sm" onclick="nav(&#39;network&#39;)">⊛ Rede Credenciada</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ─── DASHBOARD ─── -->
+    <div class="view on" id="view-dashboard">
+      <div class="metrics">
+        <div class="metric g">
+          <div class="metric-label">Total de Leads</div>
+          <div class="metric-value" id="m-total">6</div>
+          <div class="metric-sub">Ativos na carteira</div>
+        </div>
+        <div class="metric t">
+          <div class="metric-label">Alta Prioridade</div>
+          <div class="metric-value" id="m-hot">4</div>
+          <div class="metric-sub"><strong>Score IA ≥ 8</strong> · contato urgente</div>
+        </div>
+        <div class="metric b">
+          <div class="metric-label">Sem Qualificação</div>
+          <div class="metric-value" id="m-pend">1</div>
+          <div class="metric-sub">Aguardando análise IA</div>
+        </div>
+        <div class="metric o">
+          <div class="metric-label">Fechamentos</div>
+          <div class="metric-value" id="m-close">1</div>
+          <div class="metric-sub">Contratos assinados</div>
+        </div>
+      </div>
+
+      <div class="sec-hdr">
+        <div class="sec-hdr-left">
+          <div class="sec-title">Atividade Recente</div>
+          <div class="sec-sub">Últimos leads adicionados à carteira</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" onclick="nav(&#39;leads&#39;)">Ver todos →</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Nome</th><th>Origem</th><th>Tipo</th>
+            <th>Score IA</th><th>Etapa</th><th>Data</th>
+          </tr></thead>
+          <tbody id="dash-tbody"><tr onclick="openModal(1774719356015)">
+      <td><strong>Grupo Construtora Vidal</strong><div style="font-size:10.5px;color:var(--ink3)">Vidal Engenharia Ltda</div></td>
+      <td><span class="src-badge src-linkedin">linkedin</span></td>
+      <td style="font-size:12px">Empresarial Médio (30–200)</td>
+      <td><span class="pill pill-g">9/10</span></td>
+      <td><span style="font-size:11.5px;color:#d97706;font-weight:500">Proposta Enviada</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">28/03 14:35</td>
+    </tr><tr onclick="openModal(1774719356016)">
+      <td><strong>Ana Beatriz Tavares</strong></td>
+      <td><span class="src-badge src-instagram">instagram</span></td>
+      <td style="font-size:12px">Familiar</td>
+      <td><span class="pill pill-g">8/10</span></td>
+      <td><span style="font-size:11.5px;color:undefined;font-weight:500">contatado</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">24/03 19:35</td>
+    </tr><tr onclick="openModal(1774719356017)">
+      <td><strong>TechFlow Sistemas</strong><div style="font-size:10.5px;color:var(--ink3)">TechFlow Sistemas SA</div></td>
+      <td><span class="src-badge src-linkedin">linkedin</span></td>
+      <td style="font-size:12px">Empresarial Grande (200+)</td>
+      <td><span class="pill pill-g">9/10</span></td>
+      <td><span style="font-size:11.5px;color:#7c3aed;font-weight:500">Em Negociação</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">19/03 16:02</td>
+    </tr><tr onclick="openModal(1774719356018)">
+      <td><strong>Pedro Henrique Lima</strong></td>
+      <td><span class="src-badge src-whatsapp">whatsapp</span></td>
+      <td style="font-size:12px">Pessoa Física</td>
+      <td><span style="color:var(--ink4);font-size:11px">—</span></td>
+      <td><span style="font-size:11.5px;color:#64748b;font-weight:500">Novo Lead</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">20/03 20:41</td>
+    </tr><tr onclick="openModal(1774719356019)">
+      <td><strong>Fernanda Costa Arquitetura</strong><div style="font-size:10.5px;color:var(--ink3)">Costa &amp; Associados Arquitetura</div></td>
+      <td><span class="src-badge src-google">google</span></td>
+      <td style="font-size:12px">Empresarial PME (2–29)</td>
+      <td><span class="pill pill-o">7/10</span></td>
+      <td><span style="font-size:11.5px;color:#64748b;font-weight:500">Novo Lead</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">26/03 21:34</td>
+    </tr><tr onclick="openModal(1774719356020)">
+      <td><strong>Marina Rocha</strong></td>
+      <td><span class="src-badge src-facebook">facebook</span></td>
+      <td style="font-size:12px">Familiar</td>
+      <td><span class="pill pill-g">8/10</span></td>
+      <td><span style="font-size:11.5px;color:#16a34a;font-weight:500">Fechado ✓</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">25/03 18:23</td>
+    </tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── PIPELINE ─── -->
+    <div class="view" id="view-pipeline">
+      <div class="sec-hdr" style="margin-bottom:18px">
+        <div class="sec-hdr-left">
+          <div class="sec-title">Pipeline de Vendas</div>
+          <div class="sec-sub">Gerencie leads por etapa do funil</div>
+        </div>
+      </div>
+      <div class="kanban" id="kanban"></div>
+    </div>
+
+    <!-- ─── LEADS TABLE ─── -->
+    <div class="view" id="view-leads">
+      <div class="filters">
+        <input class="f-search" type="text" placeholder="🔍 Buscar..." oninput="doSearch(this.value)">
+        <button class="f-btn on" onclick="setFilter(&#39;todos&#39;,this)">Todos</button>
+        <button class="f-btn" onclick="setFilter(&#39;instagram&#39;,this)">Instagram</button>
+        <button class="f-btn" onclick="setFilter(&#39;facebook&#39;,this)">Facebook</button>
+        <button class="f-btn" onclick="setFilter(&#39;linkedin&#39;,this)">LinkedIn</button>
+        <button class="f-btn" onclick="setFilter(&#39;whatsapp&#39;,this)">WhatsApp</button>
+        <button class="f-btn" onclick="setFilter(&#39;google&#39;,this)">Google</button>
+        <button class="f-btn" onclick="setFilter(&#39;indicacao&#39;,this)">Indicação</button>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr>
+            <th>Nome</th><th>Contato</th><th>Origem</th>
+            <th>Tipo</th><th>Score IA</th><th>Etapa</th><th>Ação</th>
+          </tr></thead>
+          <tbody id="leads-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── CAPTURAR ─── -->
+    <div class="view" id="view-capture">
+      <div class="sec-hdr" style="margin-bottom:20px">
+        <div class="sec-hdr-left">
+          <div class="sec-title">Capturar Novo Lead</div>
+          <div class="sec-sub">Registre leads de redes sociais, indicações ou prospecção ativa</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Dados do Lead</div></div>
+          <div class="card-body">
+            <div class="field"><label>Nome completo *</label><input id="f-nome" type="text" placeholder="Ex: Ana Beatriz Carvalho"></div>
+            <div class="field-row">
+              <div class="field"><label>WhatsApp</label><input id="f-wa" type="text" placeholder="(11) 9xxxx-xxxx"></div>
+              <div class="field"><label>E-mail</label><input id="f-email" type="email" placeholder="email@..."></div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Origem *</label>
+                <select id="f-origem">
+                  <option value="">Selecione...</option>
+                  <option value="instagram">Instagram</option>
+                  <option value="facebook">Facebook</option>
+                  <option value="linkedin">LinkedIn</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="google">Google / SEO</option>
+                  <option value="indicacao">Indicação</option>
+                </select>
+              </div>
+              <div class="field"><label>Tipo de plano *</label>
+                <select id="f-tipo">
+                  <option value="">Selecione...</option>
+                  <option>Pessoa Física</option>
+                  <option>Familiar</option>
+                  <option>Empresarial PME (2–29)</option>
+                  <option>Empresarial Médio (30–200)</option>
+                  <option>Empresarial Grande (200+)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Bairro / Região SP</label><input id="f-bairro" type="text" placeholder="Ex: Moema"></div>
+              <div class="field"><label>Nº de vidas</label><input id="f-vidas" type="number" placeholder="Ex: 4" min="1"></div>
+            </div>
+            <div class="field"><label>Empresa (se empresarial)</label><input id="f-empresa" type="text" placeholder="Razão social ou nome fantasia"></div>
+            <div class="field"><label>Cargo do contato</label>
+              <select id="f-cargo">
+                <option value="">—</option>
+                <option>Proprietário / Sócio</option>
+                <option>CEO / Diretor Geral</option>
+                <option>Gerente de RH</option>
+                <option>Diretor Financeiro</option>
+                <option>Gerente Administrativo</option>
+                <option>Colaborador / PF</option>
+              </select>
+            </div>
+            <div class="field"><label>Plano atual</label>
+              <select id="f-plano-atual">
+                <option value="">—</option>
+                <option>Não tem plano</option>
+                <option>Tem plano — insatisfeito</option>
+                <option>Tem plano — renovação próxima</option>
+                <option>Tem plano — satisfeito</option>
+                <option>Desconhecido</option>
+              </select>
+            </div>
+            <div class="field"><label>Mensagem / Contexto</label><textarea id="f-msg" placeholder="Cole a mensagem da rede social, comentário, interação ou contexto da prospecção..."></textarea></div>
+            <div style="display:flex;gap:8px;margin-top:4px">
+              <button class="btn btn-ghost" style="flex:1" onclick="saveLead(false)">Salvar Lead</button>
+              <button class="btn btn-primary" style="flex:1" onclick="saveLead(true)">Salvar + Qualificar IA ✦</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="ai-panel" id="cap-ai">
+          <div class="ai-head">
+            <div class="ai-dot"></div>
+            <div><div class="lbl">Claude IA · Qualificação</div><div class="ttl">Análise de Lead</div></div>
+          </div>
+          <div class="ai-empty">
+            <div class="ico">✦</div>
+            <p>Preencha os dados e clique em<br><strong>Salvar + Qualificar IA</strong><br>para análise automática do lead.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── QUALIFICAR ─── -->
+    <div class="view" id="view-qualify">
+      <div class="sec-hdr" style="margin-bottom:20px">
+        <div class="sec-hdr-left">
+          <div class="sec-title">Qualificar Lead com IA</div>
+          <div class="sec-sub">Análise completa de perfil, produto ideal e estratégia de abordagem</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Selecionar Lead</div></div>
+          <div class="card-body">
+            <div class="field"><label>Lead</label>
+              <select id="q-sel" onchange="pickLead(this.value)">
+                <option value="">Selecione um lead...</option>
+              </select>
+            </div>
+            <div id="q-preview" style="display:none">
+              <div class="field"><label>Contexto adicional</label><textarea id="q-extra" placeholder="Informações extras: histórico de conversa, objeções levantadas, urgência, etc."></textarea></div>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:6px" id="q-btn" onclick="doQualify()" disabled="">✦ Analisar com Claude IA</button>
+
+            <div style="margin-top:16px;background:var(--cream2);border-radius:8px;padding:13px 14px;">
+              <div style="font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px">O que a IA retorna</div>
+              <div style="font-size:11.5px;color:var(--ink2);line-height:1.7">
+                ✦ Score 1–10 de prioridade<br>
+                ✦ Diagnóstico completo do perfil<br>
+                ✦ Produto ideal a oferecer<br>
+                ✦ Pontos fortes e riscos<br>
+                ✦ Estratégia de abordagem personalizada<br>
+                ✦ Próximo passo para as próximas 24h
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ai-panel" id="qual-ai">
+          <div class="ai-head">
+            <div class="ai-dot"></div>
+            <div><div class="lbl">Claude IA · Qualificação</div><div class="ttl">Análise Profunda</div></div>
+          </div>
+          <div class="ai-empty" id="qual-empty">
+            <div class="ico">◆</div>
+            <p>Selecione um lead e clique<br><strong>Analisar com Claude IA</strong></p>
+          </div>
+          <div id="qual-result" style="display:none;padding:18px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── REDE CREDENCIADA ─── -->
+    <div class="view" id="view-network">
+      <div class="sec-hdr" style="margin-bottom:20px">
+        <div class="sec-hdr-left">
+          <div class="sec-title">Análise de Rede Credenciada</div>
+          <div class="sec-sub">Pesquise hospitais, clínicas e médicos credenciados em SP via Google Maps + IA</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-head"><div class="card-title">Buscar Rede Credenciada</div></div>
+        <div class="card-body">
+          <div class="net-form">
+            <div class="field" style="margin:0">
+              <label>Tipo de estabelecimento</label>
+              <select id="net-tipo">
+                <option value="hospital">Hospital</option>
+                <option value="clinica medica">Clínica Médica</option>
+                <option value="clinica pediatrica">Clínica Pediátrica</option>
+                <option value="laboratorio de analises clinicas">Laboratório de Análises</option>
+                <option value="clinica de cardiologia">Cardiologia</option>
+                <option value="clinica de ortopedia">Ortopedia</option>
+                <option value="clinica de oncologia">Oncologia</option>
+                <option value="UPA pronto socorro">UPA / Pronto Socorro</option>
+                <option value="clinica de psicologia">Psicologia / Saúde Mental</option>
+                <option value="clinica de fisioterapia">Fisioterapia</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0">
+              <label>Bairro / Região em SP</label>
+              <input id="net-bairro" type="text" placeholder="Ex: Moema, Pinheiros, ABC..." value="São Paulo">
+            </div>
+            <div class="field" style="margin:0">
+              <label>Operadora</label>
+              <select id="net-operadora">
+                <option value="">Todas</option>
+                <option>Amil</option>
+                <option>Bradesco Saúde</option>
+                <option>SulAmérica</option>
+                <option>Unimed</option>
+                <option>Porto Seguro Saúde</option>
+                <option>NotreDame Intermédica</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end;margin-bottom:1px">
+              <button class="btn btn-primary" onclick="searchNetwork()">⊛ Pesquisar</button>
+              <button class="btn btn-ghost" onclick="analyzeNetwork()">✦ Analisar com IA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="map-panel">
+          <div class="map-head">
+            <div class="card-title">Mapa da Região</div>
+            <span id="net-status" style="font-family:var(--mono);font-size:10px;color:var(--ink3)">Aguardando pesquisa...</span>
+          </div>
+          <iframe id="map-frame" class="map-frame" src="./VitaCRM — Corretores de Planos de Saúde_files/embed.html" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <div class="map-results" id="map-results">
+            <div class="map-loading">Clique em <strong>Pesquisar</strong> para ver estabelecimentos credenciados na região.</div>
+          </div>
+        </div>
+
+        <div class="ai-panel" id="net-ai">
+          <div class="ai-head">
+            <div class="ai-dot"></div>
+            <div><div class="lbl">Claude IA · Rede Credenciada</div><div class="ttl">Análise Estratégica</div></div>
+          </div>
+          <div class="ai-empty" id="net-ai-empty">
+            <div class="ico">⊛</div>
+            <p>Pesquise uma região e clique em<br><strong>Analisar com IA</strong> para receber<br>uma análise estratégica da cobertura<br>para usar em suas abordagens.</p>
+          </div>
+          <div id="net-ai-result" style="display:none;padding:18px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── PROPOSTAS ─── -->
+    <div class="view" id="view-proposals">
+      <div class="sec-hdr" style="margin-bottom:20px">
+        <div class="sec-hdr-left">
+          <div class="sec-title">Gerador de Propostas com IA</div>
+          <div class="sec-sub">Crie propostas comerciais personalizadas com base no perfil do lead</div>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="card">
+          <div class="card-head"><div class="card-title">Configurar Proposta</div></div>
+          <div class="card-body">
+            <div class="field"><label>Lead / Cliente</label>
+              <select id="p-lead">
+                <option value="">Selecione um lead...</option>
+              </select>
+            </div>
+            <div class="field"><label>Operadora</label>
+              <select id="p-op">
+                <option>Amil</option>
+                <option>Bradesco Saúde</option>
+                <option>SulAmérica</option>
+                <option>Unimed SP</option>
+                <option>Porto Seguro Saúde</option>
+                <option>NotreDame Intermédica</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Cobertura</label>
+                <select id="p-cob">
+                  <option>Nacional</option>
+                  <option>Estadual SP</option>
+                  <option>Regional SP Capital</option>
+                  <option>Municipal</option>
+                </select>
+              </div>
+              <div class="field"><label>Acomodação</label>
+                <select id="p-aco">
+                  <option>Enfermaria</option>
+                  <option>Apartamento</option>
+                  <option>Apartamento Premium</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field"><label>Coparticipação</label>
+                <select id="p-copa">
+                  <option>Sem coparticipação</option>
+                  <option>Com coparticipação</option>
+                </select>
+              </div>
+              <div class="field"><label>Valor aprox. (R$/mês)</label>
+                <input id="p-valor" type="text" placeholder="Ex: 320,00 por vida">
+              </div>
+            </div>
+            <div class="field"><label>Diferenciais / Destaques</label>
+              <textarea id="p-diff" placeholder="Ex: Rede ampla no ABC, cobertura odonto inclusa, app de telemedicina..."></textarea>
+            </div>
+            <button class="btn btn-primary" style="width:100%;margin-top:4px" onclick="genProposta()">✦ Gerar Proposta com IA</button>
+          </div>
+        </div>
+
+        <div class="ai-panel" id="prop-ai">
+          <div class="ai-head">
+            <div class="ai-dot"></div>
+            <div><div class="lbl">Claude IA · Proposta</div><div class="ttl">Proposta Comercial</div></div>
+          </div>
+          <div class="ai-empty" id="prop-empty">
+            <div class="ico">◧</div>
+            <p>Selecione um lead e configure<br>os parâmetros para gerar uma<br><strong>proposta comercial personalizada.</strong></p>
+          </div>
+          <div id="prop-result" style="display:none;padding:18px;"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<!-- ═══ MODAL ═══ -->
+<div class="overlay" id="overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="m-head">
+      <div>
+        <div class="m-title" id="m-title">—</div>
+        <div class="m-sub" id="m-sub">—</div>
+      </div>
+      <button class="m-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="m-body" id="m-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════
+let leads = JSON.parse(localStorage.getItem('vita_leads') || '[]');
+let networkData = [];
+let activeFilter = 'todos';
+let searchQ = '';
+
+const STAGES = [
+  {id:'novo',      label:'Novo Lead',        color:'#64748b'},
+  {id:'contato',   label:'Contatado',         color:'#2563eb'},
+  {id:'proposta',  label:'Proposta Enviada',  color:'#d97706'},
+  {id:'negocio',   label:'Em Negociação',     color:'#7c3aed'},
+  {id:'fechado',   label:'Fechado ✓',         color:'#16a34a'},
+];
+
+function persist(){ localStorage.setItem('vita_leads', JSON.stringify(leads)); }
+
+// ═══════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════
+const TITLES = {
+  dashboard:'Dashboard', pipeline:'Pipeline de Vendas',
+  leads:'Todos os Leads', capture:'Capturar Lead',
+  qualify:'Qualificar com IA', network:'Rede Credenciada',
+  proposals:'Gerador de Propostas'
+};
+
+function nav(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.sb-item').forEach(b=>b.classList.remove('on'));
+  document.getElementById('view-'+id).classList.add('on');
+  document.getElementById('top-title').textContent = TITLES[id]||id;
+
+  // highlight sidebar
+  document.querySelectorAll('.sb-item').forEach(b=>{
+    const t = b.textContent.trim().toLowerCase();
+    const k = id.replace('-','');
+    if(t.startsWith(TITLES[id]?.split(' ')[0]?.toLowerCase()||'__')) b.classList.add('on');
+  });
+
+  if(id==='dashboard') renderDash();
+  if(id==='pipeline')  renderKanban();
+  if(id==='leads')     renderLeads();
+  if(id==='qualify')   fillQualSel();
+  if(id==='proposals') fillPropSel();
+  updateBadge();
+}
+
+// ═══════════════════════════════════════
+//  LEAD CRUD
+// ═══════════════════════════════════════
+function getForm(){
+  const nome = document.getElementById('f-nome').value.trim();
+  const orig = document.getElementById('f-origem').value;
+  const tipo = document.getElementById('f-tipo').value;
+  if(!nome||!orig||!tipo){ toast('Preencha nome, origem e tipo.'); return null; }
+  return {
+    id: Date.now(),
+    nome, orig, tipo,
+    wa:     document.getElementById('f-wa').value.trim(),
+    email:  document.getElementById('f-email').value.trim(),
+    bairro: document.getElementById('f-bairro').value.trim()||'São Paulo',
+    vidas:  document.getElementById('f-vidas').value||'1',
+    empresa:document.getElementById('f-empresa').value.trim(),
+    cargo:  document.getElementById('f-cargo').value,
+    planoAtual: document.getElementById('f-plano-atual').value,
+    msg:    document.getElementById('f-msg').value.trim(),
+    stage:  'novo', score:null, aiData:null,
+    created: new Date().toISOString()
+  };
+}
+
+function clearForm(){
+  ['f-nome','f-wa','f-email','f-bairro','f-vidas','f-empresa','f-msg']
+    .forEach(id=>document.getElementById(id).value='');
+  ['f-origem','f-tipo','f-cargo','f-plano-atual']
+    .forEach(id=>document.getElementById(id).selectedIndex=0);
+}
+
+async function saveLead(qualify=false){
+  const l = getForm();
+  if(!l) return;
+  leads.unshift(l);
+  persist();
+  updateBadge();
+  clearForm();
+  if(qualify){
+    await runAI(l,'cap-ai');
+  } else {
+    toast('Lead salvo!');
+    nav('leads');
+  }
+}
+
+// ═══════════════════════════════════════
+//  AI QUALIFICATION
+// ═══════════════════════════════════════
+async function runAI(lead, panelId, extra=''){
+  const panel = document.getElementById(panelId);
+  panel.querySelectorAll('.ai-empty,.ai-body-dyn').forEach(e=>e.style.display='none');
+
+  // spinner
+  const spin = document.createElement('div');
+  spin.className='spin-wrap ai-body-dyn';
+  spin.innerHTML='<div class="spinner"></div><p class="spin-lbl">Claude analisando o perfil...</p>';
+  panel.appendChild(spin);
+
+  const prompt=`Você é especialista sênior em vendas de planos de saúde em São Paulo, com 15 anos de experiência.
+
+Lead:
+- Nome: ${lead.nome}
+- Origem: ${lead.orig}
+- Tipo desejado: ${lead.tipo}
+- Bairro/Região: ${lead.bairro}
+- Nº de vidas: ${lead.vidas}
+- Empresa: ${lead.empresa||'Não informada'}
+- Cargo do contato: ${lead.cargo||'Não informado'}
+- Plano atual: ${lead.planoAtual||'Desconhecido'}
+- Mensagem/contexto: ${lead.msg||'Não informado'}
+- WhatsApp informado: ${lead.wa?'Sim':'Não'}
+${extra?'- Contexto adicional: '+extra:''}
+
+Responda SOMENTE com JSON válido (sem markdown):
+{
+  "score": 8,
+  "prioridade": "ALTA",
+  "resumo": "2 frases descrevendo o perfil e potencial de fechamento",
+  "produto_ideal": "Nome e tipo do produto mais adequado",
+  "pontos_fortes": ["ponto 1","ponto 2","ponto 3"],
+  "riscos": ["risco 1","risco 2"],
+  "abordagem": "Tom e estratégia recomendada em 2 frases",
+  "proximo_passo": "Ação específica nas próximas 24h em 1 frase"
+}`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data=await res.json();
+    const raw=(data.content||[]).map(b=>b.text||'').join('');
+    const ai=JSON.parse(raw.replace(/```json|```/g,'').trim());
+
+    const idx=leads.findIndex(l=>l.id===lead.id);
+    if(idx>=0){ leads[idx].score=ai.score; leads[idx].aiData=ai; persist(); }
+
+    renderAIResult(ai,panel);
+    toast(`Score IA: ${ai.score}/10 — ${ai.prioridade}`);
+    updateBadge();
+  }catch(e){
+    spin.innerHTML=`<div style="padding:20px;color:var(--terra);font-size:12px">Erro: ${e.message}</div>`;
+    return;
+  }
+  spin.remove();
+}
+
+function renderAIResult(ai,panel){
+  panel.querySelectorAll('.ai-body-dyn,.ai-empty').forEach(e=>e.remove());
+  const sc=ai.score;
+  const cc=sc>=8?'c-g':sc>=5?'c-o':'c-t';
+  const pc=sc>=8?'pill-g':sc>=5?'pill-o':'pill-t';
+  const barCls=sc>=8?'fill-g':sc>=5?'fill-o':'fill-t';
+
+  const div=document.createElement('div');
+  div.className='ai-body ai-body-dyn';
+  div.style.padding='18px';
+  div.innerHTML=`
+    <div class="ai-score-row">
+      <div class="ai-num ${cc}">${sc}</div>
+      <div class="ai-score-detail">
+        <div class="ai-score-lbl">Score de qualificação / 10</div>
+        <div class="ai-score-pri ${cc.replace('c-','').replace('g','').replace('o','').replace('t','')}" style="color:var(--${cc==='c-g'?'forest2':cc==='c-o'?'gold':'terra'})">${ai.prioridade} PRIORIDADE</div>
+        <div class="lc-bar" style="margin-top:8px;height:4px"><div class="lc-fill ${barCls}" style="width:${sc*10}%"></div></div>
+      </div>
+    </div>
+    <div class="ai-sec"><div class="ai-sec-lbl">Diagnóstico</div><div class="ai-sec-txt">${ai.resumo}</div></div>
+    <div class="ai-sec"><div class="ai-sec-lbl">Produto Ideal</div><div class="ai-sec-txt"><strong>${ai.produto_ideal}</strong></div></div>
+    <div class="ai-sec">
+      <div class="ai-sec-lbl">Pontos Fortes</div>
+      <div class="ai-tags">${(ai.pontos_fortes||[]).map(p=>`<span class="ai-tag g">✓ ${p}</span>`).join('')}</div>
+    </div>
+    <div class="ai-sec">
+      <div class="ai-sec-lbl">Riscos / Atenção</div>
+      <div class="ai-tags">${(ai.riscos||[]).map(r=>`<span class="ai-tag t">⚠ ${r}</span>`).join('')}</div>
+    </div>
+    <div class="ai-sec"><div class="ai-sec-lbl">Abordagem Recomendada</div><div class="ai-sec-txt">${ai.abordagem}</div></div>
+    <div class="ai-sec"><div class="ai-sec-lbl">Próximo Passo (24h)</div><div class="ai-next">→ ${ai.proximo_passo}</div></div>`;
+  panel.appendChild(div);
+}
+
+// ═══════════════════════════════════════
+//  QUALIFY VIEW
+// ═══════════════════════════════════════
+function fillQualSel(){
+  const sel=document.getElementById('q-sel');
+  sel.innerHTML='<option value="">Selecione um lead...</option>';
+  leads.forEach(l=>{
+    const o=document.createElement('option');
+    o.value=l.id;
+    o.textContent=`${l.nome} — ${l.orig}${l.score!==null?' — Score:'+l.score:''}`;
+    sel.appendChild(o);
+  });
+}
+
+function pickLead(id){
+  const btn=document.getElementById('q-btn');
+  const prev=document.getElementById('q-preview');
+  if(!id){btn.disabled=true;prev.style.display='none';return;}
+  btn.disabled=false;
+  prev.style.display='block';
+}
+
+async function doQualify(){
+  const id=parseInt(document.getElementById('q-sel').value);
+  const l=leads.find(x=>x.id===id);
+  if(!l) return;
+  const extra=document.getElementById('q-extra').value.trim();
+  document.getElementById('qual-empty').style.display='none';
+  document.getElementById('qual-result').style.display='none';
+  await runAI(l,'qual-ai',extra);
+}
+
+// ═══════════════════════════════════════
+//  NETWORK (GOOGLE MAPS + AI)
+// ═══════════════════════════════════════
+const DEMO_PLACES = {
+  hospital:[
+    {n:'Hospital das Clínicas FMUSP',d:'Av. Dr. Enéas de Carvalho Aguiar, 255 — Pinheiros',r:'4.4',rv:2100,dist:'1.2 km'},
+    {n:'Hospital Sírio-Libanês',d:'R. Dona Adma Jafet, 91 — Bela Vista',r:'4.7',rv:1840,dist:'2.8 km'},
+    {n:'Hospital Albert Einstein',d:'Av. Albert Einstein, 627 — Morumbi',r:'4.8',rv:3200,dist:'8.1 km'},
+    {n:'Hospital Santa Catarina',d:'R. Doutor Cesário Motta Jr., 112 — Vila Buarque',r:'4.1',rv:940,dist:'3.4 km'},
+    {n:'Hospital Santa Paula',d:'R. Jesuíno Arruda, 143 — Itaim Bibi',r:'4.3',rv:1120,dist:'5.6 km'},
+  ],
+  'clinica medica':[
+    {n:'Clínica Médica Paulista',d:'Av. Paulista, 1439 — Bela Vista',r:'4.2',rv:580,dist:'2.1 km'},
+    {n:'Centro Médico São Paulo',d:'R. Major Sertório, 522 — Vila Buarque',r:'4.0',rv:420,dist:'3.0 km'},
+    {n:'Clínica Total Care',d:'R. Abílio Soares, 234 — Paraíso',r:'4.5',rv:310,dist:'4.2 km'},
+    {n:'MedCenter Berrini',d:'Av. Engenheiro Luís Carlos Berrini, 1700',r:'4.3',rv:670,dist:'6.8 km'},
+  ],
+  'laboratorio de analises clinicas':[
+    {n:'Fleury Medicina e Saúde',d:'R. Cincinato Braga, 22 — Bela Vista',r:'4.6',rv:2800,dist:'2.5 km'},
+    {n:'DASA — Diagnósticos da América',d:'Av. Angélica, 1987 — Higienópolis',r:'4.2',rv:1100,dist:'3.1 km'},
+    {n:'Lavoisier Medicina Diagnóstica',d:'Al. Joaquim Eugênio de Lima, 881',r:'4.4',rv:890,dist:'2.9 km'},
+    {n:'Hermes Pardini SP',d:'R. Oscar Freire, 645 — Jardins',r:'4.3',rv:720,dist:'4.0 km'},
+  ]
+};
+
+function getPlaces(tipo){
+  const key = Object.keys(DEMO_PLACES).find(k => tipo.toLowerCase().includes(k.split(' ')[0]));
+  return DEMO_PLACES[key] || DEMO_PLACES['clinica medica'];
+}
+
+function searchNetwork(){
+  const tipo   = document.getElementById('net-tipo').value;
+  const bairro = document.getElementById('net-bairro').value.trim()||'São Paulo';
+  const op     = document.getElementById('net-operadora').value;
+
+  document.getElementById('net-status').textContent = 'Carregando...';
+
+  // Update map iframe
+  const q = encodeURIComponent(`${tipo} ${bairro} São Paulo`);
+  document.getElementById('map-frame').src =
+    `https://www.google.com/maps/embed/v1/search?key=AIzaSyD-9tSrke72PouQMnMX-a7eZSW0jkFsMBY&q=${q}&zoom=14`;
+
+  // Simulate slight delay then show results
+  setTimeout(()=>{
+    const places = getPlaces(tipo);
+    networkData = places;
+    const opLabel = op ? ` · Operadora: ${op}` : '';
+    document.getElementById('net-status').textContent = `${places.length} estabelecimentos encontrados${opLabel}`;
+
+    const html = places.map((p,i)=>`
+      <div class="map-item">
+        <div class="map-rank">${i+1}</div>
+        <div class="map-info">
+          <div class="map-name">${p.n}</div>
+          <div class="map-meta">${p.d}</div>
+          <div class="map-rating">★ ${p.r} (${p.rv.toLocaleString('pt-BR')} avaliações) · ${p.dist}</div>
+        </div>
+      </div>`).join('');
+
+    document.getElementById('map-results').innerHTML = html;
+    toast('Rede encontrada! Clique em Analisar com IA.');
+  }, 800);
+}
+
+async function analyzeNetwork(){
+  const tipo   = document.getElementById('net-tipo').value;
+  const bairro = document.getElementById('net-bairro').value.trim()||'São Paulo';
+  const op     = document.getElementById('net-operadora').value||'operadoras gerais';
+
+  document.getElementById('net-ai-empty').style.display='none';
+  document.getElementById('net-ai-result').style.display='none';
+
+  const panel = document.getElementById('net-ai');
+  const spin = document.createElement('div');
+  spin.className='spin-wrap';
+  spin.id='net-spin';
+  spin.innerHTML='<div class="spinner"></div><p class="spin-lbl">Claude analisando a rede credenciada...</p>';
+  panel.appendChild(spin);
+
+  const placesText = networkData.length>0
+    ? networkData.map((p,i)=>`${i+1}. ${p.n} — ${p.d} — Nota: ${p.r}`).join('\n')
+    : 'Dados não disponíveis — faça a pesquisa primeiro.';
+
+  const prompt=`Você é um especialista em planos de saúde em São Paulo, com profundo conhecimento das redes credenciadas das principais operadoras.
+
+Análise solicitada:
+- Tipo de estabelecimento: ${tipo}
+- Região: ${bairro} — São Paulo / SP
+- Operadora de referência: ${op}
+- Estabelecimentos encontrados na região:
+${placesText}
+
+Faça uma análise ESTRATÉGICA para um CORRETOR DE PLANOS DE SAÚDE. Responda em JSON:
+{
+  "resumo_regiao": "Análise de 2-3 frases sobre a qualidade e densidade da rede na região",
+  "pontos_fortes_rede": ["ponto 1","ponto 2","ponto 3"],
+  "gaps_rede": ["gap 1","gap 2"],
+  "operadoras_destaque": ["operadora com melhor cobertura nessa região e por quê"],
+  "argumento_venda": "Argumento de venda de 3-4 frases que o corretor pode usar com leads da região, destacando a rede",
+  "perfil_ideal_regiao": "Perfil de cliente ideal para prospectar com base na oferta de saúde da região",
+  "dica_corretor": "Dica específica de como usar a rede credenciada como argumento comercial"
+}`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data=await res.json();
+    const raw=(data.content||[]).map(b=>b.text||'').join('');
+    const ai=JSON.parse(raw.replace(/```json|```/g,'').trim());
+
+    const result=document.getElementById('net-ai-result');
+    result.innerHTML=`
+      <div class="ai-sec"><div class="ai-sec-lbl">Análise da Região — ${bairro}</div><div class="ai-sec-txt">${ai.resumo_regiao}</div></div>
+      <div class="ai-sec">
+        <div class="ai-sec-lbl">Pontos Fortes da Rede</div>
+        <div class="ai-tags">${(ai.pontos_fortes_rede||[]).map(p=>`<span class="ai-tag g">✓ ${p}</span>`).join('')}</div>
+      </div>
+      <div class="ai-sec">
+        <div class="ai-sec-lbl">Gaps / Oportunidades</div>
+        <div class="ai-tags">${(ai.gaps_rede||[]).map(g=>`<span class="ai-tag t">⚠ ${g}</span>`).join('')}</div>
+      </div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Operadoras em Destaque</div><div class="ai-sec-txt">${(ai.operadoras_destaque||[]).join(' · ')}</div></div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Argumento de Venda para a Região</div><div class="ai-next">${ai.argumento_venda}</div></div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Perfil Ideal para Prospectar</div><div class="ai-sec-txt">${ai.perfil_ideal_regiao}</div></div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Dica do Corretor</div><div class="ai-sec-txt" style="background:var(--gold-l);border:1px solid rgba(154,107,10,0.15);border-radius:8px;padding:11px 13px;color:var(--gold)">💡 ${ai.dica_corretor}</div></div>`;
+    result.style.display='block';
+    toast('Análise da rede concluída!');
+  }catch(e){
+    document.getElementById('net-ai-result').innerHTML=`<div style="padding:20px;color:var(--terra);font-size:12px">Erro: ${e.message}</div>`;
+    document.getElementById('net-ai-result').style.display='block';
+  }
+  document.getElementById('net-spin')?.remove();
+}
+
+// ═══════════════════════════════════════
+//  PROPOSALS
+// ═══════════════════════════════════════
+function fillPropSel(){
+  const sel=document.getElementById('p-lead');
+  sel.innerHTML='<option value="">Selecione um lead...</option>';
+  leads.forEach(l=>{
+    const o=document.createElement('option');
+    o.value=l.id;
+    o.textContent=`${l.nome} — ${l.tipo}`;
+    sel.appendChild(o);
+  });
+}
+
+async function genProposta(){
+  const id=parseInt(document.getElementById('p-lead').value);
+  const l=leads.find(x=>x.id===id);
+  if(!l){toast('Selecione um lead.');return;}
+
+  const op   =document.getElementById('p-op').value;
+  const cob  =document.getElementById('p-cob').value;
+  const aco  =document.getElementById('p-aco').value;
+  const copa =document.getElementById('p-copa').value;
+  const valor=document.getElementById('p-valor').value.trim();
+  const diff =document.getElementById('p-diff').value.trim();
+
+  document.getElementById('prop-empty').style.display='none';
+  document.getElementById('prop-result').style.display='none';
+
+  const panel=document.getElementById('prop-ai');
+  const spin=document.createElement('div');
+  spin.className='spin-wrap';spin.id='prop-spin';
+  spin.innerHTML='<div class="spinner"></div><p class="spin-lbl">Claude gerando proposta personalizada...</p>';
+  panel.appendChild(spin);
+
+  const prompt=`Você é um corretor de planos de saúde experiente em São Paulo.
+
+Gere uma proposta comercial personalizada e persuasiva para:
+
+Cliente: ${l.nome}
+Tipo: ${l.tipo}
+Empresa: ${l.empresa||'—'}
+Bairro: ${l.bairro}
+Vidas: ${l.vidas}
+Plano atual: ${l.planoAtual||'desconhecido'}
+
+Produto ofertado:
+- Operadora: ${op}
+- Cobertura: ${cob}
+- Acomodação: ${aco}
+- ${copa}
+- Valor: ${valor||'a confirmar'}
+- Diferenciais: ${diff||'padrão da operadora'}
+
+Responda em JSON:
+{
+  "titulo": "Título da proposta (criativo e personalizado)",
+  "abertura": "Parágrafo de abertura personalizado para o cliente (3-4 frases)",
+  "beneficios": ["benefício 1 personalizado","benefício 2","benefício 3","benefício 4","benefício 5"],
+  "argumento_preco": "Como apresentar o preço de forma que pareça investimento, não custo (2 frases)",
+  "cta": "Call-to-action final persuasivo (1-2 frases para fechar)",
+  "urgencia": "Elemento de urgência ou escassez legítimo (1 frase)",
+  "ps": "Pós-escrito com dica ou bônus (1 frase)"
+}`;
+
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        messages:[{role:'user',content:prompt}]
+      })
+    });
+    const data=await res.json();
+    const raw=(data.content||[]).map(b=>b.text||'').join('');
+    const ai=JSON.parse(raw.replace(/```json|```/g,'').trim());
+
+    const result=document.getElementById('prop-result');
+    result.innerHTML=`
+      <div style="border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px">
+        <div style="font-family:var(--serif);font-size:17px;font-style:italic;color:var(--forest);margin-bottom:4px">${ai.titulo}</div>
+        <div style="font-family:var(--mono);font-size:9px;color:var(--ink3);letter-spacing:0.08em">${op} · ${cob} · ${aco}</div>
+      </div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Abertura Personalizada</div><div class="ai-sec-txt">${ai.abertura}</div></div>
+      <div class="ai-sec">
+        <div class="ai-sec-lbl">Benefícios Destacados</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${(ai.beneficios||[]).map(b=>`<div style="display:flex;gap:8px;font-size:12.5px;color:var(--ink2)"><span style="color:var(--forest);flex-shrink:0">✓</span>${b}</div>`).join('')}
+        </div>
+      </div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Apresentação do Investimento</div><div class="ai-sec-txt">${ai.argumento_preco}</div></div>
+      <div class="ai-sec"><div class="ai-sec-lbl">Call-to-Action</div><div class="ai-next">${ai.cta}</div></div>
+      <div class="ai-sec">
+        <div style="background:var(--terra-l);border:1px solid rgba(181,69,27,0.15);border-radius:8px;padding:10px 13px;font-size:12px;color:var(--terra)">⚡ ${ai.urgencia}</div>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink3);margin-top:8px;font-style:italic">P.S.: ${ai.ps}</div>
+      <button class="btn btn-primary btn-sm" style="width:100%;margin-top:14px" onclick="copyProposta()">Copiar Proposta</button>`;
+
+    result.style.display='block';
+    window._lastProp = ai;
+    toast('Proposta gerada com sucesso!');
+  }catch(e){
+    document.getElementById('prop-result').innerHTML=`<div style="padding:20px;color:var(--terra);font-size:12px">Erro: ${e.message}</div>`;
+    document.getElementById('prop-result').style.display='block';
+  }
+  document.getElementById('prop-spin')?.remove();
+}
+
+function copyProposta(){
+  if(!window._lastProp){return;}
+  const p=window._lastProp;
+  const txt=`${p.titulo}\n\n${p.abertura}\n\nBenefícios:\n${(p.beneficios||[]).map(b=>'✓ '+b).join('\n')}\n\n${p.argumento_preco}\n\n${p.cta}\n\n⚡ ${p.urgencia}\n\nP.S.: ${p.ps}`;
+  navigator.clipboard.writeText(txt).then(()=>toast('Proposta copiada!')).catch(()=>toast('Erro ao copiar.'));
+}
+
+// ═══════════════════════════════════════
+//  DASHBOARD
+// ═══════════════════════════════════════
+function renderDash(){
+  document.getElementById('m-total').textContent=leads.length;
+  document.getElementById('m-hot').textContent=leads.filter(l=>l.score>=8).length;
+  document.getElementById('m-pend').textContent=leads.filter(l=>l.score===null).length;
+  document.getElementById('m-close').textContent=leads.filter(l=>l.stage==='fechado').length;
+
+  const tb=document.getElementById('dash-tbody');
+  if(!leads.length){
+    tb.innerHTML='<tr><td colspan="6" style="text-align:center;padding:28px;color:var(--ink4)">Nenhum lead. <button onclick="nav(\'capture\')" style="background:none;border:none;color:var(--forest2);cursor:pointer;font-size:13px">Capturar agora →</button></td></tr>';
+    return;
+  }
+  tb.innerHTML=leads.slice(0,8).map(l=>{
+    const sc=l.score;
+    const scH=sc!==null?`<span class="pill ${sc>=8?'pill-g':sc>=5?'pill-o':'pill-t'}">${sc}/10</span>`:'<span style="color:var(--ink4);font-size:11px">—</span>';
+    const st=STAGES.find(s=>s.id===l.stage);
+    return`<tr onclick="openModal(${l.id})">
+      <td><strong>${l.nome}</strong>${l.empresa?`<div style="font-size:10.5px;color:var(--ink3)">${l.empresa}</div>`:''}</td>
+      <td><span class="src-badge src-${l.orig}">${l.orig}</span></td>
+      <td style="font-size:12px">${l.tipo}</td>
+      <td>${scH}</td>
+      <td><span style="font-size:11.5px;color:${st?.color};font-weight:500">${st?.label||l.stage}</span></td>
+      <td style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">${fmtD(l.created)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════
+//  KANBAN
+// ═══════════════════════════════════════
+function renderKanban(){
+  const board=document.getElementById('kanban');
+  board.innerHTML=STAGES.map(s=>{
+    const cl=leads.filter(l=>l.stage===s.id);
+    return`<div class="kb-col">
+      <div class="kb-head">
+        <div class="kb-label"><div class="kb-dot" style="background:${s.color}"></div>${s.label}</div>
+        <div class="kb-count">${cl.length}</div>
+      </div>
+      <div class="kb-cards">
+        ${cl.length?cl.map(l=>kanbanCard(l)).join(''):'<div class="kb-empty">Vazio</div>'}
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function kanbanCard(l){
+  const sc=l.score;
+  const fc=sc!==null?(sc>=8?'fill-g':sc>=5?'fill-o':'fill-t'):'';
+  const sb=sc!==null?`<span class="sc-badge ${sc>=8?'sc-h':sc>=5?'sc-m':'sc-l'}">${sc}/10</span>`:'<span style="font-size:9px;color:var(--ink4);font-family:var(--mono)">sem score</span>';
+  return`<div class="lc" onclick="openModal(${l.id})">
+    <div class="lc-top">
+      <div class="lc-name">${l.nome}</div>
+      <span class="src-badge src-${l.orig}" style="font-size:8px">${l.orig}</span>
+    </div>
+    <div class="lc-meta">${l.tipo}${l.bairro?` · ${l.bairro}`:''}</div>
+    ${sc!==null?`<div class="lc-bar"><div class="lc-fill ${fc}" style="width:${sc*10}%"></div></div>`:''}
+    <div class="lc-foot">${sb}<span class="lc-time">${fmtD(l.created)}</span></div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════
+//  LEADS TABLE
+// ═══════════════════════════════════════
+function renderLeads(){
+  const tb=document.getElementById('leads-tbody');
+  const list=leads.filter(l=>{
+    const fm=activeFilter==='todos'||l.orig===activeFilter;
+    const sm=!searchQ||l.nome.toLowerCase().includes(searchQ.toLowerCase())||(l.empresa||'').toLowerCase().includes(searchQ.toLowerCase());
+    return fm&&sm;
+  });
+  if(!list.length){
+    tb.innerHTML='<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--ink4)">Nenhum lead encontrado.</td></tr>';
+    return;
+  }
+  tb.innerHTML=list.map(l=>{
+    const sc=l.score;
+    const scH=sc!==null?`<span class="pill ${sc>=8?'pill-g':sc>=5?'pill-o':'pill-t'}">${sc}/10</span>`:'<span style="color:var(--ink4);font-size:11px">—</span>';
+    const st=STAGES.find(s=>s.id===l.stage);
+    return`<tr onclick="openModal(${l.id})">
+      <td><strong>${l.nome}</strong>${l.empresa?`<div style="font-size:10px;color:var(--ink3)">${l.empresa}</div>`:''}</td>
+      <td style="font-family:var(--mono);font-size:10.5px">${l.wa||l.email||'—'}</td>
+      <td><span class="src-badge src-${l.orig}">${l.orig}</span></td>
+      <td style="font-size:12px">${l.tipo}</td>
+      <td>${scH}</td>
+      <td><span style="font-size:11.5px;color:${st?.color};font-weight:500">${st?.label}</span></td>
+      <td onclick="event.stopPropagation()">
+        <select class="stage-sel" onchange="chStage(${l.id},this.value)">
+          ${STAGES.map(s=>`<option value="${s.id}" ${s.id===l.stage?'selected':''}>${s.label}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll('.f-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  renderLeads();
+}
+function doSearch(q){searchQ=q;renderLeads();}
+function chStage(id,stage){
+  const l=leads.find(x=>x.id===id);
+  if(l){l.stage=stage;persist();updateBadge();}
+  renderLeads();
+}
+
+// ═══════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════
+function openModal(id){
+  const l=leads.find(x=>x.id===id);
+  if(!l)return;
+  document.getElementById('m-title').textContent=l.nome;
+  document.getElementById('m-sub').textContent=`${l.orig} · ${l.tipo} · ${l.bairro}`;
+
+  const st=STAGES.find(s=>s.id===l.stage);
+  const ai=l.aiData;
+  const sc=l.score;
+  const scColor=sc>=8?'var(--forest2)':sc>=5?'var(--gold)':'var(--terra)';
+
+  let html=`
+    <div class="m-row"><div class="m-label">WhatsApp</div><div class="m-val">${l.wa||'—'}</div></div>
+    <div class="m-row"><div class="m-label">E-mail</div><div class="m-val">${l.email||'—'}</div></div>
+    <div class="m-row"><div class="m-label">Origem</div><div class="m-val"><span class="src-badge src-${l.orig}">${l.orig}</span></div></div>
+    <div class="m-row"><div class="m-label">Tipo</div><div class="m-val">${l.tipo}</div></div>
+    ${l.empresa?`<div class="m-row"><div class="m-label">Empresa</div><div class="m-val">${l.empresa}</div></div>`:''}
+    ${l.cargo?`<div class="m-row"><div class="m-label">Cargo</div><div class="m-val">${l.cargo}</div></div>`:''}
+    <div class="m-row"><div class="m-label">Vidas</div><div class="m-val">${l.vidas}</div></div>
+    <div class="m-row"><div class="m-label">Bairro</div><div class="m-val">${l.bairro}</div></div>
+    <div class="m-row"><div class="m-label">Plano atual</div><div class="m-val">${l.planoAtual||'—'}</div></div>
+    <div class="m-row"><div class="m-label">Etapa</div><div class="m-val">
+      <select class="stage-sel" onchange="chStage(${l.id},this.value)">
+        ${STAGES.map(s=>`<option value="${s.id}" ${s.id===l.stage?'selected':''}>${s.label}</option>`).join('')}
+      </select>
+    </div></div>
+    ${l.msg?`<div class="m-row"><div class="m-label">Mensagem</div><div class="m-val" style="font-size:12px;color:var(--ink2);max-height:80px;overflow-y:auto;line-height:1.55">${l.msg}</div></div>`:''}
+    <div class="m-row"><div class="m-label">Capturado</div><div class="m-val" style="font-family:var(--mono);font-size:10.5px;color:var(--ink3)">${fmtD(l.created)}</div></div>`;
+
+  if(ai&&sc!==null){
+    html+=`
+    <div class="m-section">
+      <div class="m-section-title">Análise de IA</div>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <div style="font-family:var(--serif);font-size:38px;line-height:1;color:${scColor}">${sc}</div>
+        <div>
+          <div style="font-size:11px;color:var(--ink3)">Score IA / 10</div>
+          <div style="font-weight:600;color:${scColor}">${ai.prioridade} PRIORIDADE</div>
+        </div>
+      </div>
+      <div style="font-size:12.5px;color:var(--ink2);margin-bottom:10px;line-height:1.6">${ai.resumo}</div>
+      <div style="font-family:var(--mono);font-size:9.5px;color:var(--ink3);margin-bottom:4px">PRODUTO IDEAL</div>
+      <div style="font-size:13px;font-weight:500;margin-bottom:12px">${ai.produto_ideal}</div>
+      <div class="ai-next" style="font-size:12px">→ ${ai.proximo_passo}</div>
+    </div>`;
+  }else{
+    html+=`
+    <div class="m-section" style="display:flex;gap:12px;align-items:center">
+      <span style="color:var(--ink3);font-size:12.5px">Lead sem qualificação IA.</span>
+      <button class="btn btn-primary btn-sm" onclick="closeModal();nav('qualify')">Qualificar →</button>
+    </div>`;
+  }
+
+  document.getElementById('m-body').innerHTML=html;
+  document.getElementById('overlay').classList.add('on');
+}
+
+function closeModal(e){
+  if(!e||e.target===document.getElementById('overlay'))
+    document.getElementById('overlay').classList.remove('on');
+}
+
+// ═══════════════════════════════════════
+//  UTILITIES
+// ═══════════════════════════════════════
+function updateBadge(){document.getElementById('badge').textContent=leads.length;}
+function fmtD(iso){
+  if(!iso)return'—';
+  const d=new Date(iso);
+  return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),3000);
+}
+
+// ═══════════════════════════════════════
+//  SEED DEMO DATA
+// ═══════════════════════════════════════
+function seed(){
+  if(leads.length)return;
+  const now=Date.now();
+  const demo=[
+    {nome:'Grupo Construtora Vidal',orig:'linkedin',tipo:'Empresarial Médio (30–200)',wa:'(11) 98877-6655',email:'rh@vidal.com.br',bairro:'Vila Olímpia',vidas:'65',empresa:'Vidal Engenharia Ltda',cargo:'Gerente de RH',planoAtual:'Tem plano — insatisfeito',msg:'RH postou no LinkedIn buscando opções de plano com melhor rede. Empresa de construção civil com 65 funcionários.',stage:'proposta',score:9,aiData:{score:9,prioridade:'ALTA',resumo:'RH demonstrou intenção ativa de troca de operadora. Empresa de médio porte em setor com alta valorização de benefícios.',produto_ideal:'Bradesco Saúde PME+ — Cobertura Nacional, Apartamento',pontos_fortes:['Intenção explícita de troca','65 vidas = bom ticket','Cargo decisor identificado'],riscos:['Pode estar cotando com múltiplos corretores'],abordagem:'Tom consultivo focado na comparação de redes. Preparar proposta com análise de cobertura no raio de 5km da empresa.',proximo_passo:'Ligar em até 2h e agendar reunião de cotação ainda esta semana.'}},
+    {nome:'Ana Beatriz Tavares',orig:'instagram',tipo:'Familiar',wa:'(11) 97766-5544',email:'',bairro:'Moema',vidas:'4',empresa:'',cargo:'',planoAtual:'Não tem plano',msg:'DM: "Oi! Quanto custa plano de saúde pra família de 4 aqui em Moema? Tenho 2 filhos pequenos"',stage:'contatado',score:8,aiData:{score:8,prioridade:'ALTA',resumo:'Intenção de compra clara e explícita. Família de 4 em bairro de alto poder aquisitivo sem plano atual.',produto_ideal:'SulAmérica Especial Família — Cobertura SP, Apartamento, Com Pediatria',pontos_fortes:['Perguntou preço = alta intenção','Sem plano atual = sem fricção de troca','Perfil de renda Moema'],riscos:['Sensível ao preço sem contexto de renda'],abordagem:'Responder em até 30min com simulação de 3 opções. Tom amigável e consultivo, foco na cobertura pediátrica.',proximo_passo:'Enviar simulação via DM agora e tentar migrar para WhatsApp.'}},
+    {nome:'TechFlow Sistemas',orig:'linkedin',tipo:'Empresarial Grande (200+)',wa:'(11) 93344-5566',email:'beneficios@techflow.com.br',bairro:'Berrini',vidas:'230',empresa:'TechFlow Sistemas SA',cargo:'Diretor de RH',planoAtual:'Tem plano — renovação próxima',msg:'Diretora de RH conectou no LinkedIn e sinalizou que o contrato atual vence em 90 dias.',stage:'negocio',score:9,aiData:{score:9,prioridade:'ALTA',resumo:'Empresa de tecnologia com 230 vidas e renovação em 90 dias. Alta urgência, decisor identificado.',produto_ideal:'Amil Empresarial Gold — Nacional, Apartamento Premium',pontos_fortes:['Renovação em 90 dias = urgência real','230 vidas = ticket alto','Tecnologia valoriza benefícios premium'],riscos:['Ciclo de vendas mais longo','Processo de RFP possível'],abordagem:'Enviar proposta completa com comparativo de redes e relatório de sinistralidade esperada. Agendar apresentação executiva.',proximo_passo:'Enviar e-mail formal com apresentação da corretora e solicitar RFP ou reunião de briefing.'}},
+    {nome:'Pedro Henrique Lima',orig:'whatsapp',tipo:'Pessoa Física',wa:'(11) 96655-4433',email:'pedrolima@gmail.com',bairro:'Tatuapé',vidas:'1',empresa:'',cargo:'',planoAtual:'Desconhecido',msg:'Indicação da cliente Maria Santos. Médico autônomo, 42 anos, buscando plano individual.',stage:'novo',score:null,aiData:null},
+    {nome:'Fernanda Costa Arquitetura',orig:'google',tipo:'Empresarial PME (2–29)',wa:'',email:'fern@costaarch.com.br',bairro:'Jardins',vidas:'12',empresa:'Costa & Associados Arquitetura',cargo:'Proprietário / Sócio',planoAtual:'Não tem plano',msg:'Formulário do site: escritório de arquitetura com 12 funcionários sem plano.',stage:'novo',score:7,aiData:{score:7,prioridade:'MÉDIA',resumo:'Escritório de arquitetura de pequeno porte sem plano atual. Bom potencial, mas sem WhatsApp.',produto_ideal:'Porto Seguro Saúde PME — Regional SP, Enfermaria',pontos_fortes:['Proprietário decidiu entrar em contato','Sem plano = sem fricção','12 vidas em escritório qualificado'],riscos:['Sem WhatsApp informado','Preço pode ser barreira para PME'],abordagem:'Contato por e-mail com proposta direta. Focar no custo por vida e na proteção do capital humano.',proximo_passo:'Enviar e-mail com proposta e simulação em até 2h e tentar obter WhatsApp.'}},
+    {nome:'Marina Rocha',orig:'facebook',tipo:'Familiar',wa:'(11) 94433-2211',email:'',bairro:'Santana',vidas:'3',empresa:'',cargo:'',planoAtual:'Tem plano — insatisfeito',msg:'Comentou em post: "Meu plano atual não tem cardiologista perto de casa. Preciso mudar."',stage:'fechado',score:8,aiData:{score:8,prioridade:'ALTA',resumo:'Motivação clara de troca por gap na rede credenciada. Família de 3, já fechada.',produto_ideal:'Unimed SP Família — Regional Capital com cardiologia em Santana',pontos_fortes:['Dor específica identificada','Já fechou'],riscos:[],abordagem:'PÓS-VENDA: Confirmar cobertura de cardiologia na região e enviar boas-vindas.',proximo_passo:'Enviar manual do plano e agendar ligação de onboarding em 7 dias.'}},
+  ].map((l,i)=>({...l,id:now+i,created:new Date(now-i*86400000*Math.random()*5).toISOString()}));
+  leads=demo;persist();
+}
+
+// ─── INIT ───
+seed();
+updateBadge();
+renderDash();
+</script>
+
+
+</body></html>
